@@ -177,7 +177,7 @@ final class ParakeetConformerBlock: Module {
         self._feedForward1.wrappedValue = ParakeetFeedForward(dModel: args.dModel, dFF: ffHidden, useBias: args.useBias)
 
         self._normSelfAtt.wrappedValue = LayerNorm(dimensions: args.dModel)
-        if args.selfAttentionModel == "rel_pos" {
+        if args.selfAttentionModel.hasPrefix("rel_pos") {
             self._relSelfAttn.wrappedValue = ParakeetRelPositionMultiHeadAttention(
                 nHead: args.nHeads,
                 nFeat: args.dModel,
@@ -235,7 +235,7 @@ final class ParakeetConformer: Module {
 
     init(args: ParakeetConformerConfig) {
         self.args = args
-        if args.selfAttentionModel == "rel_pos" {
+        if args.selfAttentionModel.hasPrefix("rel_pos") {
             self.posEnc = ParakeetRelPositionalEncoding(
                 dModel: args.dModel,
                 maxLen: args.posEmbMaxLen,
